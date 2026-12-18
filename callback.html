@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Signed in - Dan Wisdom Clips</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:40px auto;padding:0 20px;line-height:1.6;color:#222}code{display:block;word-break:break-all;background:#f3f3f3;padding:12px;border-radius:6px}</style></head>
+<body>
+<h1>Dan Wisdom Clips</h1>
+<p id="msg">Authorization received. Copy the code below into the Dan Wisdom Clips upload tool.</p>
+<code id="code"></code>
+<script>
+var p=new URLSearchParams(location.search);
+if(p.get('error')){document.getElementById('msg').textContent='Authorization failed: '+p.get('error');}
+document.getElementById('code').textContent=p.get('code')||'(no code)';
+</script>
+</body></html>
